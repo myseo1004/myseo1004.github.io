@@ -709,15 +709,15 @@ def build() -> None:
     write(ROOT / "404.html", render_404(cfg))
     write(ROOT / ".nojekyll", "")
 
-    # sitemap
-    today = datetime.now(KST).strftime("%Y-%m-%d")
-    urls = [(cfg["base_url"] + "/", today, "daily", "1.0")]
+    # sitemap — 빌드 시각 대신 최신 글 날짜를 써서, 새 글이 없으면 결과가 바뀌지 않게 한다
+    latest = posts[0]["date"] if posts else datetime.now(KST).strftime("%Y-%m-%d")
+    urls = [(cfg["base_url"] + "/", latest, "daily", "1.0")]
     for cat in cfg["categories"]:
         if any(p["category_slug"] == cat["slug"] for p in posts):
-            urls.append((f"{cfg['base_url']}/category/{cat['slug']}/", today, "weekly", "0.6"))
+            urls.append((f"{cfg['base_url']}/category/{cat['slug']}/", latest, "weekly", "0.6"))
     for p in posts:
         urls.append((f"{cfg['base_url']}/posts/{p['slug']}/", p["updated"] or p["date"], "monthly", "0.9"))
-    urls.append((cfg["base_url"] + "/about/", today, "yearly", "0.3"))
+    urls.append((cfg["base_url"] + "/about/", latest, "yearly", "0.3"))
     entries = "".join(
         f"<url><loc>{esc(u)}</loc><lastmod>{lm}</lastmod><changefreq>{f}</changefreq><priority>{pr}</priority></url>"
         for u, lm, f, pr in urls
@@ -729,8 +729,11 @@ def build() -> None:
     write(ROOT / "robots.txt",
           "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % cfg["base_url"])
 
-    # rss
-    now = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S +0900")
+    # rss — lastBuildDate 도 최신 글 날짜를 따른다
+    if posts:
+        now = datetime.strptime(posts[0]["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900")
+    else:
+        now = datetime.now(KST).strftime("%a, %d %b %Y %H:%M:%S +0900")
     items = []
     for p in posts[:20]:
         link = f"{cfg['base_url']}/posts/{p['slug']}/"
