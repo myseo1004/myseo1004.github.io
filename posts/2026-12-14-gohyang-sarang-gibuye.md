@@ -101,7 +101,7 @@ featured: true
 
 10만 원은 사실상 0원으로 지역 특산품을 사는 셈이고, 20만 원은 4천 원이 남는 계산입니다. 다만 이 모든 숫자는 **낼 세금이 있다는 전제** 위에 서 있습니다. 연말정산 앞두고 한 번, 홈택스 모의계산으로 내 결정세액부터 확인해 보세요.
 
-**참고 자료**
+### 참고 자료
 - [고향사랑e음 — 고향사랑기부제 안내](http://www.ilovegohyang.go.kr/donation/guide1.html)
 - [행정안전부 — 고향사랑기부제](https://mois.go.kr/frt/sub/a06/b06/hometownLovedonation/screen.do)
 - [대한민국 정책브리핑 — 2026년 고향사랑기부 공제율 상향](https://www.korea.kr/news/policyNewsView.do?newsId=148959271)

@@ -511,7 +511,8 @@ def render_index(cfg: dict, posts: list[dict], page: int = 1) -> tuple[str, str]
     }
     head = head_common(cfg, title=title, description=cfg["description"], canonical=canonical,
                        image="/assets/og-default.jpg", jsonld=jsonld)
-    return shell(cfg, head=head, body="\n".join(body_parts), active="home"), canonical
+    body = '<div class="wrap">' + "\n".join(body_parts) + "</div>"
+    return shell(cfg, head=head, body=body, active="home"), canonical
 
 
 def render_category(cfg: dict, cat: dict, posts: list[dict]) -> str:
@@ -551,13 +552,12 @@ def render_post(cfg: dict, post: dict, all_posts: list[dict]) -> str:
             h2_seen += 1
             if h2_seen == 2 and not injected:
                 html_parts.append(ad_slot(cfg, "article", "adsense"))
-                html_parts.append(coupang_box(cfg, post))
                 injected = True
         html_parts.append(b["html"])
     if not injected:
         html_parts.append(ad_slot(cfg, "article", "adsense"))
-        html_parts.append(coupang_box(cfg, post))
     body_html = "\n".join(html_parts)
+    partner_html = coupang_box(cfg, post)
 
     toc_html = ""
     if len(post["toc"]) >= 3:
@@ -574,8 +574,8 @@ def render_post(cfg: dict, post: dict, all_posts: list[dict]) -> str:
                 related.append(p)
     related_html = ""
     if related:
-        related_html = ('<section class="related"><h2 class="section-title">함께 읽으면 좋은 글</h2>'
-                        '<div class="grid">' + "".join(card_html(cfg, p) for p in related) + "</div></section>")
+        related_html = ('<section class="related"><div class="wrap"><h2 class="section-title">함께 읽으면 좋은 글</h2>'
+                        '<div class="grid">' + "".join(card_html(cfg, p) for p in related) + "</div></div></section>")
 
     img_figure = ""
     if post["image"]:
@@ -602,6 +602,7 @@ def render_post(cfg: dict, post: dict, all_posts: list[dict]) -> str:
     <div class="post-content">
 {body_html}
     </div>
+    {partner_html}
     {tags_html}
     <p class="post-disclaimer">이 글은 {post["date"].replace("-", ". ")}. 기준 공개 자료를 정리한 것입니다. 제도와 세법은 바뀔 수 있으니 신청·신고 전에 국세청(126)과 고향사랑e음 등 공식 채널에서 최신 내용을 확인하세요.</p>
   </div>
