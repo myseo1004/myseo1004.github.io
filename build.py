@@ -604,7 +604,7 @@ def render_post(cfg: dict, post: dict, all_posts: list[dict]) -> str:
     </div>
     {partner_html}
     {tags_html}
-    <p class="post-disclaimer">이 글은 {post["date"].replace("-", ". ")}. 기준 공개 자료를 정리한 것입니다. 제도와 세법은 바뀔 수 있으니 신청·신고 전에 국세청(126)과 고향사랑e음 등 공식 채널에서 최신 내용을 확인하세요.</p>
+    <p class="post-disclaimer">이 글은 {post["date"].replace("-", ". ")}. 기준 공개 자료를 정리한 것입니다. 제도와 세법은 바뀔 수 있으니 신청·신고 전에 국세청(126)과 관계 부처 공식 채널에서 최신 내용을 확인하세요.</p>
   </div>
 </article>
 {related_html}"""
