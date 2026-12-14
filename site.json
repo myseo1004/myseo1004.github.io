@@ -1,0 +1,22 @@
+{
+  "name": "머니체크",
+  "tagline": "매일 아침, 돈이 되는 정보 한 편",
+  "description": "절세·연말정산·정부 지원금·재테크를 매일 한 편씩, 공식 자료로 확인해 정리하는 경제 매거진입니다.",
+  "base_url": "https://myseo1004.github.io",
+  "language": "ko",
+  "author": "머니체크 편집부",
+  "posts_per_page": 12,
+  "ads": {
+    "adsense_client": "",
+    "adsense_slot_top": "",
+    "adsense_slot_article": "",
+    "coupang_partner_id": "",
+    "show_placeholders": true
+  },
+  "categories": [
+    { "name": "절세", "slug": "tax", "description": "연말정산·세액공제·기부금처럼 1년에 한 번 놓치면 되돌릴 수 없는 절세 정보를 정리합니다." },
+    { "name": "지원금", "slug": "subsidy", "description": "정부·지자체 지원금과 환급금, 신청 기간과 자격 조건을 한눈에 정리합니다." },
+    { "name": "재테크", "slug": "invest", "description": "청약·경매·예적금·절약처럼 매달 통장에 남는 돈을 키우는 방법을 다룹니다." },
+    { "name": "생활정보", "slug": "life", "description": "바뀐 제도와 생활 속 돈 이야기를 알기 쉽게 풀어 씁니다." }
+  ]
+}

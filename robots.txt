@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://myseo1004.github.io/sitemap.xml
